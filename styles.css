@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  background: #14281d;
+  color: #fff0d4;
+  font: 16px/1.45 system-ui, sans-serif;
+  --cream: #f7e8ce;
+  --pine: #173224;
+  --red: #86171b;
+  --display: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, p { margin: 0; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #14281d url("assets/pine.webp") center top / 640px auto;
+}
+
+.catalog {
+  width: min(100% - 32px, 42rem);
+  margin-inline: auto;
+  padding-block: max(2rem, env(safe-area-inset-top)) max(2rem, env(safe-area-inset-bottom));
+}
+
+.catalog-heading {
+  padding: clamp(1.25rem, 5vw, 2rem) 1rem;
+  border: 1px solid #d5b789;
+  border-radius: 1.125rem;
+  background: var(--cream) url("assets/cream.webp") center / 620px auto;
+  color: var(--pine);
+  text-align: center;
+}
+
+.catalog-heading h1 {
+  font: italic 700 clamp(2.7rem, 11vw, 4.7rem)/1 var(--display);
+  letter-spacing: -0.07em;
+}
+
+.catalog-heading p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.catalog-games {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.125rem;
+}
+
+.catalog-card {
+  display: grid;
+  grid-template-columns: clamp(3.75rem, 19vw, 6.25rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.625rem, 3vw, 1rem);
+  padding: 0.625rem;
+  border: 1px solid #d5b789;
+  border-radius: 0.875rem;
+  background: var(--cream);
+  color: var(--pine);
+  text-decoration: none;
+  box-shadow: 0 5px 16px #09120d55;
+}
+
+.catalog-card:hover { background-color: #fff3dc; }
+.catalog-card:focus-visible { outline: 2px solid #ffd78b; outline-offset: 4px; }
+
+.catalog-games--prioritized .catalog-card:not(.catalog-card--featured) {
+  background-color: #e9dbc0;
+  border-color: #bca485;
+  box-shadow: none;
+}
+
+.catalog-games--prioritized .catalog-card:not(.catalog-card--featured):hover {
+  background-color: var(--cream);
+}
+
+.catalog-card--featured {
+  grid-template-columns: clamp(4.5rem, 23vw, 7rem) minmax(0, 1fr) auto;
+  padding: 0.75rem;
+  border-color: #d7ad64;
+  background-color: #fff0d4;
+  box-shadow: 0 5px 16px #09120d55, inset 0 0 0 1px #d7ad64;
+}
+
+.catalog-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.catalog-card h2 {
+  font: 700 clamp(1.15rem, 5vw, 1.65rem)/1.1 var(--display);
+  overflow-wrap: break-word;
+}
+
+.catalog-card p {
+  margin-top: 0.35rem;
+  font-size: clamp(0.8rem, 3.2vw, 0.95rem);
+}
+
+.catalog-card__arrow {
+  margin-inline-end: 0.25rem;
+  color: var(--red);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
