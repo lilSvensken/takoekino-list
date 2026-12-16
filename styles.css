@@ -11,6 +11,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -43,10 +44,18 @@ body {
   font-size: 0.95rem;
 }
 
+.catalog-feature,
+.catalog-games { margin-top: 1.125rem; }
+
 .catalog-games {
   display: grid;
   gap: 0.75rem;
-  margin-top: 1.125rem;
+}
+
+.catalog-games--recommendations { margin-top: 1.625rem; }
+
+.catalog-recommendations-title {
+  font: 700 clamp(1.2rem, 5vw, 1.55rem)/1.2 var(--display);
 }
 
 .catalog-card {
@@ -66,19 +75,22 @@ body {
 .catalog-card:hover { background-color: #fff3dc; }
 .catalog-card:focus-visible { outline: 2px solid #ffd78b; outline-offset: 4px; }
 
-.catalog-games--prioritized .catalog-card:not(.catalog-card--featured) {
+.catalog-games--recommendations .catalog-card {
+  grid-template-columns: clamp(3.35rem, 16vw, 5.25rem) minmax(0, 1fr) auto;
+  padding: 0.55rem;
   background-color: #e9dbc0;
   border-color: #bca485;
   box-shadow: none;
 }
 
-.catalog-games--prioritized .catalog-card:not(.catalog-card--featured):hover {
+.catalog-games--recommendations .catalog-card:hover {
   background-color: var(--cream);
 }
 
 .catalog-card--featured {
-  grid-template-columns: clamp(4.5rem, 23vw, 7rem) minmax(0, 1fr) auto;
-  padding: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.875rem 1rem;
+  padding: 0.75rem 0.75rem 1rem;
   border-color: #d7ad64;
   background-color: #fff0d4;
   box-shadow: 0 5px 16px #09120d55, inset 0 0 0 1px #d7ad64;
@@ -108,3 +120,14 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+.catalog-card--featured img {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+  max-height: 16rem;
+  object-position: center 42%;
+}
+
+.catalog-card--featured h2 { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+.catalog-card--featured p { font-size: 0.95rem; }
+.catalog-card--featured .catalog-card__arrow { font-size: 1.5rem; }

@@ -17,9 +17,14 @@ function prioritizeGame() {
 
   if (!featuredCard) return;
 
-  games.prepend(featuredCard);
-  games.classList.add('catalog-games--prioritized');
+  let featuredSection = document.querySelector('.catalog-feature');
   featuredCard.classList.add('catalog-card--featured');
+  featuredSection.append(featuredCard);
+  featuredSection.hidden = false;
+
+  games.classList.add('catalog-games--recommendations');
+  games.querySelector('.catalog-recommendations-title').hidden = false;
+  games.hidden = cards.length === 1;
 }
 
 prioritizeGame();
