@@ -22,8 +22,10 @@ function prioritizeGame() {
   featuredSection.append(featuredCard);
   featuredSection.hidden = false;
 
-  games.classList.add('catalog-games--recommendations');
-  games.querySelector('.catalog-recommendations-title').hidden = false;
+  games.classList.add('catalog-games--secondary');
+  let otherGamesTitle = games.querySelector('.catalog-other-games-title');
+  otherGamesTitle.hidden = false;
+  games.setAttribute('aria-labelledby', otherGamesTitle.id);
   games.hidden = cards.length === 1;
 }
 

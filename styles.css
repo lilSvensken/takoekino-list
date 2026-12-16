@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Inter;
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/inter-bold-italic-cyrillic.woff2") format("woff2");
+}
+
 :root {
   color-scheme: dark;
   background: #14281d;
@@ -14,8 +22,11 @@ h1, h2, p { margin: 0; }
 [hidden] { display: none !important; }
 
 body {
+  display: grid;
+  grid-template-rows: 1fr auto;
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   background: #14281d url("assets/pine.webp") center top / 640px auto;
 }
 
@@ -26,7 +37,7 @@ body {
 }
 
 .catalog-heading {
-  padding: clamp(1.25rem, 5vw, 2rem) 1rem;
+  padding: 10px 1rem;
   border: 1px solid #d5b789;
   border-radius: 1.125rem;
   background: var(--cream) url("assets/cream.webp") center / 620px auto;
@@ -35,7 +46,7 @@ body {
 }
 
 .catalog-heading h1 {
-  font: italic 700 clamp(2.7rem, 11vw, 4.7rem)/1 var(--display);
+  font: italic 700 clamp(2.7rem, 11vw, 4.7rem)/1 Inter, system-ui, sans-serif;
   letter-spacing: -0.07em;
 }
 
@@ -52,9 +63,9 @@ body {
   gap: 0.75rem;
 }
 
-.catalog-games--recommendations { margin-top: 1.625rem; }
+.catalog-games--secondary { margin-top: 1.25rem; }
 
-.catalog-recommendations-title {
+.catalog-other-games-title {
   font: 700 clamp(1.2rem, 5vw, 1.55rem)/1.2 var(--display);
 }
 
@@ -75,22 +86,21 @@ body {
 .catalog-card:hover { background-color: #fff3dc; }
 .catalog-card:focus-visible { outline: 2px solid #ffd78b; outline-offset: 4px; }
 
-.catalog-games--recommendations .catalog-card {
-  grid-template-columns: clamp(3.35rem, 16vw, 5.25rem) minmax(0, 1fr) auto;
+.catalog-games--secondary .catalog-card {
+  grid-template-columns: clamp(3.5rem, 18vw, 5.5rem) minmax(0, 1fr) auto;
   padding: 0.55rem;
   background-color: #e9dbc0;
   border-color: #bca485;
   box-shadow: none;
 }
 
-.catalog-games--recommendations .catalog-card:hover {
+.catalog-games--secondary .catalog-card:hover {
   background-color: var(--cream);
 }
 
 .catalog-card--featured {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.875rem 1rem;
-  padding: 0.75rem 0.75rem 1rem;
+  grid-template-columns: clamp(4.5rem, 24.5vw, 7.5rem) minmax(0, 1fr) auto;
+  padding: 0.75rem;
   border-color: #d7ad64;
   background-color: #fff0d4;
   box-shadow: 0 5px 16px #09120d55, inset 0 0 0 1px #d7ad64;
@@ -121,13 +131,18 @@ body {
   font-weight: 700;
 }
 
-.catalog-card--featured img {
-  grid-column: 1 / -1;
-  aspect-ratio: 2 / 1;
-  max-height: 16rem;
-  object-position: center 42%;
+.catalog-card--featured h2 { font-size: clamp(1.25rem, 5.35vw, 1.9rem); }
+.catalog-card--featured p { font-size: clamp(0.82rem, 3.55vw, 1rem); }
+.catalog-games--secondary .catalog-card h2 { font-size: clamp(1rem, 4.65vw, 1.5rem); }
+.catalog-games--secondary .catalog-card p { line-height: 1.35; }
+
+.catalog-footer {
+  padding: 0 1rem max(2rem, env(safe-area-inset-bottom));
+  text-align: center;
 }
 
-.catalog-card--featured h2 { font-size: clamp(1.6rem, 7vw, 2.4rem); }
-.catalog-card--featured p { font-size: 0.95rem; }
-.catalog-card--featured .catalog-card__arrow { font-size: 1.5rem; }
+.catalog-footer a {
+  color: #fff0d4;
+  font-size: 0.9rem;
+  text-underline-offset: 0.2em;
+}
